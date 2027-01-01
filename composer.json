@@ -1,0 +1,79 @@
+{
+    "name": "konanyhin/modular-boot",
+    "description": "Loads the config files of internachi/modular modules, and keeps their schedules, closure commands and broadcast channels when routes are cached.",
+    "keywords": [
+        "laravel",
+        "modular",
+        "internachi",
+        "config",
+        "schedule",
+        "broadcasting",
+        "route-cache"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Arsenii Konanykhin",
+            "homepage": "https://github.com/konanyhin"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "internachi/modular": "^3.0"
+    },
+    "require-dev": {
+        "driftingly/rector-laravel": "^2.0",
+        "larastan/larastan": "^3.0",
+        "laravel/boost": "^2.0",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^4.3|^5.0",
+        "rector/rector": "^2.0",
+        "symfony/process": "^7.0|^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Konanyhin\\ModularBoot\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Konanyhin\\ModularBoot\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Konanyhin\\ModularBoot\\ModularBootServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@php vendor/bin/testbench package:discover --ansi",
+        "test": "@php vendor/bin/pest --testsuite=Unit,Feature",
+        "test:coverage": "@php vendor/bin/pest --testsuite=Unit,Feature --coverage --min=90",
+        "test:integration": "@php vendor/bin/pest --testsuite=Integration",
+        "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+        "format": "@php vendor/bin/pint",
+        "format:check": "@php vendor/bin/pint --test",
+        "refactor": "@php vendor/bin/rector process",
+        "refactor:check": "@php vendor/bin/rector process --dry-run",
+        "lint": [
+            "@format:check",
+            "@refactor:check",
+            "@analyse"
+        ],
+        "boost": "@php vendor/bin/testbench boost:update --no-discover --no-interaction"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
