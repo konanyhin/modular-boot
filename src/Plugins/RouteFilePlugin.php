@@ -64,7 +64,8 @@ abstract class RouteFilePlugin extends Plugin
      */
     final public function handle(Collection $data): void
     {
-        foreach ($data as $file) {
+        // A file from the cached list may be deleted since. Artisan must still start, or no command can clear the cache.
+        foreach ($data->filter(static fn (string $file): bool => is_file($file)) as $file) {
             require $file;
         }
     }
