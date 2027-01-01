@@ -1,0 +1,19 @@
+/vendor/
+/node_modules/
+/build/
+/coverage/
+composer.lock
+.phpunit.result.cache
+.phpunit.cache/
+.php-cs-fixer.cache
+.env
+.env.*
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Boost writes these when you select the editor. Skills and rules come from .agents and AGENTS.md.
+/.codex/
+/.cursor/
+/.gemini/
