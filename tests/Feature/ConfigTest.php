@@ -17,6 +17,20 @@ it('loads the config files of a module under their file names', function (): voi
         ->and(config('invoices.prefix'))->toBe('INV');
 });
 
+it('ignores the variables of a config file', function (): void {
+    // Arrange
+    $this->createModule('billing', [
+        'config/billing.php' => "<?php \$file = 'export.csv'; \$key = 'export'; return ['export' => \$file];",
+    ]);
+
+    // Act
+    $this->bootApp();
+
+    // Assert
+    expect(config('billing'))->toBe(['export' => 'export.csv'])
+        ->and(config('export'))->toBeNull();
+});
+
 it('keeps the values of the app', function (): void {
     // Arrange
     $this->createModule('billing', ['config/billing.php' => "<?php return ['currency' => 'EUR', 'vat' => 19];"]);

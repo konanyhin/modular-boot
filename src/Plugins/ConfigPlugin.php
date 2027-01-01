@@ -48,7 +48,8 @@ final class ConfigPlugin extends Plugin
     {
         // A file from the cached list may be deleted since. Artisan must still start, or no command can clear the cache.
         foreach ($data->filter(static fn (string $file): bool => is_file($file)) as $file) {
-            $values = require $file;
+            // The closure keeps the variables of the config file away from the ones used here.
+            $values = (static fn (): mixed => require $file)();
 
             if (! is_array($values)) {
                 throw new UnexpectedValueException("The config file [{$file}] must return an array.");
