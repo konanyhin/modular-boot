@@ -1,6 +1,6 @@
 {
     "name": "konanyhin/modular-boot",
-    "description": "Loads the config files of internachi/modular modules, and keeps their schedules, closure commands and broadcast channels when routes are cached.",
+    "description": "Load config files, schedules, closure commands and broadcast channels from internachi/modular modules, also when routes are cached.",
     "keywords": [
         "laravel",
         "modular",
