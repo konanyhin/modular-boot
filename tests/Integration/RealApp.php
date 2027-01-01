@@ -51,6 +51,11 @@ final class RealApp
         return json_decode($this->run('state.php'), true, flags: JSON_THROW_ON_ERROR);
     }
 
+    public function read(string $file): string
+    {
+        return (new Filesystem)->get("{$this->path}/{$file}");
+    }
+
     public function write(string $file, string $contents): void
     {
         (new Filesystem)->put("{$this->path}/{$file}", $contents);

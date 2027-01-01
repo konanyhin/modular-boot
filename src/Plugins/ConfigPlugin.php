@@ -46,7 +46,8 @@ final class ConfigPlugin extends Plugin
      */
     public function handle(Collection $data): void
     {
-        foreach ($data as $file) {
+        // A file from the cached list may be deleted since. Artisan must still start, or no command can clear the cache.
+        foreach ($data->filter(static fn (string $file): bool => is_file($file)) as $file) {
             $values = require $file;
 
             if (! is_array($values)) {

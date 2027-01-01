@@ -79,6 +79,33 @@ it('lets the config file of the app win', function (string ...$commands): void {
     'everything cached' => ['optimize'],
 ]);
 
+it('can clear the caches after files of a module are deleted', function (string $cache, string $clear, array $files): void {
+    // Arrange
+    $this->app->artisan($cache);
+    $contents = array_map(fn (string $file): string => $this->app->read('app-modules/billing/'.$file), $files);
+
+    foreach ($files as $file) {
+        $this->app->delete('app-modules/billing/'.$file);
+    }
+
+    // Act
+    try {
+        $this->app->artisan('channel:list');
+        $cleared = $this->app->artisan($clear);
+    } finally {
+        foreach ($files as $index => $file) {
+            $this->app->write('app-modules/billing/'.$file, $contents[$index]);
+        }
+    }
+
+    // Assert
+    expect($cleared)->not->toBeEmpty();
+})->with([
+    'everything cached' => ['optimize', 'optimize:clear', ['config/billing.php', 'routes/console.php', 'routes/channels.php']],
+    // Without cached routes, internachi/modular loads the route files itself, and fails when they are deleted.
+    'modules cached' => ['modules:cache', 'modules:clear', ['config/billing.php']],
+]);
+
 /*
  * When this fails, internachi/modular has fixed the gap. Stop loading the files here then, or schedules run twice.
  */
